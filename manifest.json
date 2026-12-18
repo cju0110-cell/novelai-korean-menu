@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "노벨AI 한글 메뉴",
+  "version": "1.0.0",
+  "description": "NovelAI 이미지 생성 화면의 일본어 버튼과 설정을 한국어로 표시합니다. 내장 사전과 원문 전환 기능을 갖춘 비공식 확장 프로그램입니다.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "노벨AI 한글 메뉴",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "icons.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://novelai.net/image",
+        "https://novelai.net/image?*",
+        "https://novelai.net/image/*"
+      ],
+      "js": [
+        "dictionary.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
