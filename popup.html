@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>노벨AI 한글 메뉴</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="icons.js"></script>
+  <script defer src="dictionary.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img id="logo" alt="" width="38" height="38">
+    <div><h1>노벨AI 한글 메뉴</h1><div class="subtitle">이미지 생성 화면 전용</div></div>
+    <span class="edition">비공식</span>
+  </header>
+  <main>
+    <section class="controls">
+      <label for="toggle">
+        <span>한국어로 표시</span>
+        <input id="toggle" type="checkbox" role="switch" disabled>
+        <span class="track" aria-hidden="true"></span>
+      </label>
+      <p id="state" role="status" aria-live="polite">설정을 불러오고 있어요.</p>
+      <div id="hint" hidden>
+        <p>설치 전에 열어 둔 탭은 작업을 저장한 뒤 새로고침하세요. 새 탭에서 먼저 확인해도 돼요.</p>
+        <a href="https://novelai.net/image" target="_blank" rel="noopener noreferrer">새 탭에서 노벨AI 열기 ↗</a>
+      </div>
+    </section>
+    <section aria-labelledby="dictionary">
+      <div class="section-title"><h2 id="dictionary">메뉴 사전</h2><span id="count" aria-live="polite"></span></div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.7"/><path d="M13 13l4.5 4.5"/></svg>
+        <input type="search" id="query" placeholder="한국어 또는 일본어로 찾기" aria-label="메뉴 사전 검색" autocomplete="off" spellcheck="false">
+      </div>
+      <ul id="terms" tabindex="0" aria-label="메뉴 원문과 한국어 뜻"></ul>
+    </section>
+  </main>
+  <footer>입력한 프롬프트는 그대로 유지돼요.</footer>
+</body>
+</html>
